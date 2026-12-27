@@ -1,29 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | ProCure</title>
-    <link rel="stylesheet" href="css/customer-login.css">
-    <link rel="stylesheet" href="css/app.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProCure | Register</title>
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body data-portal="">
-    <header>ProCure</header>
-    <div class="container">
-        <h2>Create an Account</h2>
-        <form id="register-form">
-            <label for="role">I am a</label>
-            <select id="role" name="role"><option value="customer">Customer</option><option value="seller">Seller</option></select>
-            <label for="name">Your Name</label><input id="name" name="name" required>
-            <label for="company">Company / Organisation</label><input id="company" name="company" required>
-            <label for="city">City</label><input id="city" name="city">
-            <label for="email">Email Address</label><input type="email" id="email" name="email" required>
-            <label for="password">Password (8 or more characters)</label><input type="password" id="password" name="password" minlength="8" maxlength="72" required>
-            <button type="submit">Register</button>
-        </form>
-        <a class="back" href="index.html">← Back to Home</a>
-    </div>
-    <script src="js/api.js" defer></script>
-    <script src="js/register.js" defer></script>
+<div class="auth">
+<div class="auth-art"><a class="logo" href="index.html"><i data-icon="boxes"></i>Pro<span>Cure</span></a><div><h2>Start procuring smarter.</h2><p>One account to post requirements or to quote for them.</p></div><svg class="art" viewBox="0 0 440 280" aria-hidden="true" font-family="Jakarta,sans-serif">
+<rect x="20" y="30" width="270" height="200" rx="18" fill="#fff" opacity=".97"/><rect x="42" y="54" width="110" height="10" rx="5" fill="#0b1f3a"/><rect x="42" y="74" width="180" height="7" rx="3.5" fill="#cbd5e1"/>
+<g fill="#14b8a6"><rect x="48" y="150" width="30" height="56" rx="6"/><rect x="92" y="118" width="30" height="88" rx="6" fill="#0f766e"/><rect x="136" y="136" width="30" height="70" rx="6"/><rect x="180" y="100" width="30" height="106" rx="6" fill="#0f766e"/><rect x="224" y="126" width="30" height="80" rx="6"/></g>
+<rect x="250" y="120" width="170" height="130" rx="16" fill="#0b1f3a" stroke="#5eead4" stroke-width="2"/><circle cx="292" cy="162" r="22" fill="none" stroke="#24456d" stroke-width="7"/><path d="M292 140a22 22 0 1 1-20 31" fill="none" stroke="#5eead4" stroke-width="7" stroke-linecap="round"/>
+<rect x="328" y="150" width="68" height="8" rx="4" fill="#fff"/><rect x="328" y="168" width="48" height="7" rx="3.5" fill="#64748b"/><rect x="272" y="204" width="126" height="8" rx="4" fill="#24456d"/><rect x="272" y="204" width="98" height="8" rx="4" fill="#14b8a6"/><rect x="272" y="224" width="126" height="8" rx="4" fill="#24456d"/><rect x="272" y="224" width="74" height="8" rx="4" fill="#14b8a6"/></svg></div>
+<div class="auth-main"><div class="auth-box"><div><h1>Create an account</h1><p class="sub">Join as a customer or a seller.</p></div>
+<p class="form-error" id="error" role="alert" hidden></p><form id="register-form" class="auth-form">
+<div class="field"><label for="role">I am a</label><select id="role" name="role"><option value="customer">Customer</option><option value="seller">Seller</option></select></div>
+<div class="form-grid"><div class="field "><label for="name">Your name</label><input id="name" name="name" type="text" required></div><div class="field "><label for="company">Company</label><input id="company" name="company" type="text" required></div></div>
+<div class="field "><label for="city">City</label><input id="city" name="city" type="text" ></div><div class="field "><label for="email">Email address</label><input id="email" name="email" type="email" required></div><div class="field "><label for="password">Password (8 or more characters)</label><input id="password" name="password" type="password" minlength="8" maxlength="72" required></div>
+<button type="submit">Register</button></form><a href="index.html">← Back to home</a></div></div></div>
+<script src="js/icons.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/register.js" defer></script>
 </body>
 </html>

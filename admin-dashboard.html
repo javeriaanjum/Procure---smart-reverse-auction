@@ -3,67 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProCure | Admin Dashboard</title>
-<link rel="stylesheet" href="css/customer-dashboard.css">
+<title>ProCure | Admin</title>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body data-portal="admin">
-<div class="layout">
 <aside class="sidebar">
-  <div class="logo">Pro<span>Cure</span></div>
-  <div class="tagline">Smart Procurement Platform</div>
-  <nav>
-    <button class="nav-item" data-target="overview">Dashboard</button>
-    <button class="nav-item" data-target="users-section">Users</button>
-    <button class="nav-item" data-target="weights-section">Scoring Weights</button>
-    <button class="nav-item" data-target="requests-section">Requests</button>
-    <button class="nav-item" data-target="quotations-section">Quotations</button>
-    <button class="nav-item" data-target="orders-section">Orders</button>
-    <button class="nav-item" data-target="complaints-section">Complaints</button>
-    <button class="nav-item" data-target="audit-section">Audit Log</button>
-  </nav>
+<a class="logo" href="index.html"><i data-icon="boxes"></i>Pro<span>Cure</span></a>
+<nav>
+<button class="nav-item" data-view="overview" data-icon="layout-dashboard">Dashboard</button>
+<button class="nav-item" data-view="users" data-icon="users">Users</button>
+<button class="nav-item" data-view="weights" data-icon="sliders-horizontal">Scoring Weights</button>
+<button class="nav-item" data-view="requests" data-icon="clipboard-list">Requests</button>
+<button class="nav-item" data-view="quotations" data-icon="send">Quotations</button>
+<button class="nav-item" data-view="orders" data-icon="package">Orders</button>
+<button class="nav-item" data-view="complaints" data-icon="message-square-warning">Complaints</button>
+<button class="nav-item" data-view="audit" data-icon="history">Audit Log</button>
+<button class="nav-item" data-view="profile" data-icon="user-round">Profile</button>
+</nav>
+<div class="side-note"><b>Admin access</b>Account and scoring changes are recorded in the audit log.</div>
 </aside>
-<main class="main">
-<header class="topbar" id="overview">
-  <div><h1>Admin Dashboard</h1><p class="subtitle">Manage accounts and monitor the platform.</p></div>
-  <div class="profile" id="who"></div>
+<div class="shell">
+<header class="topbar">
+<button class="icon-btn menu-btn" data-icon="menu" aria-label="Open menu"></button>
+<div class="crumbs">Admin / <b id="crumb">Overview</b></div>
+
+<div id="who"></div>
 </header>
-<section class="stats" id="stats"></section>
-<section class="section" id="users-section">
-  <div class="section-heading"><div><h2>Users</h2></div></div>
-  <div id="users"></div>
+<main class="main">
+<section class="view" id="view-overview" data-title="Overview">
+<div class="hero-band"><div><h1>Platform overview</h1><p>Accounts, procurement activity and open issues.</p></div><button class="btn btn-light" data-view="users" data-icon="users">Manage users</button></div>
+<div class="metrics" id="stats" data-skeleton></div>
+<div class="grid-2"><div class="panel"><h2>Requests by status</h2><div id="request-chart" data-skeleton></div></div><div class="panel"><h2>Accounts by role</h2><div id="role-chart" data-skeleton></div></div></div>
+<div class="grid-2"><div class="panel"><h2>Orders by status</h2><div id="order-chart" data-skeleton></div></div><div class="panel"><h2>Latest actions</h2><div id="recent" data-skeleton></div></div></div>
 </section>
-<section class="section" id="weights-section">
-  <div class="section-heading"><div><h2>Scoring Weights (total 100)</h2></div></div>
-  <div class="card"><form id="weights-form"><div class="form-grid">
-<div class="form-group "><label for="price">Price %</label><input id="price" name="price" type="number" min="0" max="100" required></div>
-<div class="form-group "><label for="delivery">Delivery %</label><input id="delivery" name="delivery" type="number" min="0" max="100" required></div>
-<div class="form-group "><label for="warranty">Warranty %</label><input id="warranty" name="warranty" type="number" min="0" max="100" required></div>
-<div class="form-group "><label for="rating">Rating %</label><input id="rating" name="rating" type="number" min="0" max="100" required></div>
-<div class="form-group full"><button class="button button-primary" type="submit">Save Weights</button></div></div></form></div></section>
-<section class="section" id="requests-section">
-  <div class="section-heading"><div><h2>Procurement Requests</h2></div></div>
-  <div id="requests"></div>
+<section class="view" id="view-users" data-title="Users">
+<div class="view-head"><div><h1>Users</h1><p>Suspend or activate accounts.</p></div></div>
+<div class="toolbar"><div class="search"><span data-icon="search"></span><input type="search" id="user-search" placeholder="Search users" aria-label="Search users"></div></div><div id="users" class="" data-skeleton></div>
 </section>
-<section class="section" id="quotations-section">
-  <div class="section-heading"><div><h2>Quotations</h2></div></div>
-  <div id="quotations"></div>
+<section class="view" id="view-weights" data-title="Scoring Weights">
+<div class="view-head"><div><h1>Scoring Weights</h1><p>How much each criterion counts. The total must be 100.</p></div></div>
+<div class="panel" style="max-width:560px"><form id="weights-form" class="auth-form">
+<div class="field"><label for="price">Price: <b id="price-out"></b></label><input id="price" name="price" type="range" min="0" max="100" step="1"></div>
+<div class="field"><label for="delivery">Delivery: <b id="delivery-out"></b></label><input id="delivery" name="delivery" type="range" min="0" max="100" step="1"></div>
+<div class="field"><label for="warranty">Warranty: <b id="warranty-out"></b></label><input id="warranty" name="warranty" type="range" min="0" max="100" step="1"></div>
+<div class="field"><label for="rating">Rating: <b id="rating-out"></b></label><input id="rating" name="rating" type="range" min="0" max="100" step="1"></div>
+<div><span id="weight-total" class="badge"></span></div><button class="btn btn-primary" type="submit">Save weights</button></form></div>
 </section>
-<section class="section" id="orders-section">
-  <div class="section-heading"><div><h2>Orders</h2></div></div>
-  <div id="orders"></div>
+<section class="view" id="view-requests" data-title="Procurement Requests">
+<div class="view-head"><div><h1>Procurement Requests</h1><p>All requests on the platform.</p></div></div>
+<div id="requests" class="" data-skeleton></div>
 </section>
-<section class="section" id="complaints-section">
-  <div class="section-heading"><div><h2>Complaints</h2></div></div>
-  <div id="complaints"></div>
+<section class="view" id="view-quotations" data-title="Quotations">
+<div class="view-head"><div><h1>Quotations</h1><p>All submitted quotations.</p></div></div>
+<div id="quotations" class="" data-skeleton></div>
 </section>
-<section class="section" id="audit-section">
-  <div class="section-heading"><div><h2>Audit Log</h2></div></div>
-  <div id="audit"></div>
+<section class="view" id="view-orders" data-title="Orders">
+<div class="view-head"><div><h1>Orders</h1><p>All orders.</p></div></div>
+<div id="orders" class="" data-skeleton></div>
+</section>
+<section class="view" id="view-complaints" data-title="Complaints">
+<div class="view-head"><div><h1>Complaints</h1><p>Review and resolve.</p></div></div>
+<div id="complaints" class="" data-skeleton></div>
+</section>
+<section class="view" id="view-audit" data-title="Audit Log">
+<div class="view-head"><div><h1>Audit Log</h1><p>The most recent 200 actions.</p></div></div>
+<div id="audit" class="" data-skeleton></div>
+</section>
+<section class="view" id="view-profile" data-title="Profile">
+<div class="view-head"><div><h1>Profile</h1><p>Your account.</p></div></div>
+<div class="grid-2"><div class="item" id="profile" data-skeleton></div></div>
 </section>
 </main>
 </div>
+<script src="js/icons.js" defer></script>
 <script src="js/api.js" defer></script>
+<script src="js/ui.js" defer></script>
 <script src="js/admin-dashboard.js" defer></script>
 </body>
 </html>

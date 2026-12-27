@@ -3,81 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProCure | Supplier Dashboard</title>
-<link rel="stylesheet" href="css/seller-dashboard.css">
+<title>ProCure | Supplier</title>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body data-portal="seller">
-<div class="layout">
 <aside class="sidebar">
-  <div class="logo">Pro<span>Cure</span></div>
-  <div class="tagline">Smart Procurement Platform</div>
-  <nav>
-    <button class="nav-item" data-target="overview">Dashboard</button>
-    <button class="nav-item" data-target="categories-section">My Categories</button>
-    <button class="nav-item" data-target="requirements-section">Browse Requirements</button>
-    <button class="nav-item" data-target="quote-section">Submit a Quote</button>
-    <button class="nav-item" data-target="quotations-section">My Quotations</button>
-    <button class="nav-item" data-target="orders-section">My Orders</button>
-    <button class="nav-item" data-target="notifications-section">Notifications</button>
-    <button class="nav-item" data-target="complaints-section">Complaints</button>
-  </nav>
+<a class="logo" href="index.html"><i data-icon="boxes"></i>Pro<span>Cure</span></a>
+<nav>
+<button class="nav-item" data-view="overview" data-icon="layout-dashboard">Dashboard</button>
+<button class="nav-item" data-view="categories" data-icon="tags">My Categories</button>
+<button class="nav-item" data-view="requirements" data-icon="search">Browse Requirements</button>
+<button class="nav-item" data-view="quote" data-icon="file-pen-line">Submit a Quote</button>
+<button class="nav-item" data-view="quotations" data-icon="send">My Quotations</button>
+<button class="nav-item" data-view="orders" data-icon="package">My Orders</button>
+<button class="nav-item" data-view="notifications" data-icon="bell">Notifications</button>
+<button class="nav-item" data-view="complaints" data-icon="message-square-warning">Complaints</button>
+<button class="nav-item" data-view="profile" data-icon="user-round">Profile</button>
+</nav>
+<div class="side-note"><b>Supplier tip</b>Price, delivery time, warranty and rating all count towards your score.</div>
 </aside>
-<main class="main">
-<header class="topbar" id="overview">
-  <div><h1>Supplier Dashboard</h1><p class="subtitle">Find requirements, submit quotations and fulfil orders.</p></div>
-  <div class="profile" id="who"></div>
+<div class="shell">
+<header class="topbar">
+<button class="icon-btn menu-btn" data-icon="menu" aria-label="Open menu"></button>
+<div class="crumbs">Supplier / <b id="crumb">Overview</b></div>
+<button class="icon-btn" data-view="notifications" data-icon="bell" aria-label="Notifications"><span class="count" id="bell-count" hidden></span></button>
+<div id="who"></div>
 </header>
-<section class="stats" id="stats"></section>
-<section class="section" id="categories-section">
-  <div class="section-heading"><div><h2>My Supply Categories</h2></div><button class="button button-primary" id="save-categories">Save Categories</button></div>
-  <div class="card"><div class="categories" id="category-options"></div></div>
+<main class="main">
+<section class="view" id="view-overview" data-title="Overview">
+<div class="hero-band"><div><h1>Grow your supply business</h1><p>Find requirements in your categories and send your best independent offer.</p></div><button class="btn btn-light" data-view="requirements" data-icon="search">Browse requirements</button></div>
+<div class="metrics" id="stats" data-skeleton></div>
+<div class="grid-main"><div class="panel"><h2>Delivered revenue by month</h2><div id="revenue-chart" data-skeleton></div></div><div class="panel"><h2>Performance</h2><div id="performance" data-skeleton></div></div></div>
+<div class="grid-2"><div class="panel"><h2>Quotations by status</h2><div id="status-chart" data-skeleton></div></div><div class="panel"><h2>Recent activity</h2><div id="recent" data-skeleton></div></div></div>
 </section>
-<section class="section" id="requirements-section">
-  <div class="section-heading"><div><h2>Customer Requirements</h2></div></div>
-  <div class="toolbar"><div class="search"><input id="search-input" type="search" placeholder="Search products or locations..."></div></div>
-  <div class="requirements" id="requirements-list"></div>
+<section class="view" id="view-categories" data-title="My Categories">
+<div class="view-head"><div><h1>My Categories</h1><p>You see requests in the categories you select.</p></div><button class="btn btn-primary" id="save-categories">Save categories</button></div>
+<div class="panel"><div class="category-grid" id="category-options"></div></div>
 </section>
-<section class="section" id="quote-section">
-  <div class="section-heading"><div><h2>Submit or Update a Quotation</h2></div></div>
-  <div class="card"><form id="quote-form"><div class="form-grid">
-    <div class="form-group full"><label for="quote-requirement">Customer Requirement *</label><select id="quote-requirement" required></select></div>
-<div class="form-group "><label for="unit_price">Unit Price (₹) *</label><input id="unit_price" name="unit_price" type="number" min="0.01" step="0.01" required></div>
-<div class="form-group "><label for="available_qty">Quantity You Can Supply *</label><input id="available_qty" name="available_qty" type="number" min="1" required></div>
-<div class="form-group "><label for="delivery_days">Delivery Time (days) *</label><input id="delivery_days" name="delivery_days" type="number" min="1" required></div>
-<div class="form-group "><label for="warranty_months">Warranty (months) *</label><input id="warranty_months" name="warranty_months" type="number" min="0" value="0" required></div>
-<div class="form-group "><label for="warranty_terms">Warranty Terms</label><input id="warranty_terms" name="warranty_terms" type="text" maxlength="500"></div>
-<div class="form-group "><label for="valid_until">Quotation Valid Until *</label><input id="valid_until" name="valid_until" type="date" required></div>
-<div class="form-group full"><label for="offers">Additional Offers</label><input id="offers" name="offers" type="text" maxlength="500"></div>
-<div class="form-group full"><label for="description">Product Description *</label><textarea id="description" name="description" required></textarea></div>
-<div class="form-group full"><button type="submit" class="button button-primary">Save Quotation</button></div>
-  </div></form></div>
+<section class="view" id="view-requirements" data-title="Browse Requirements">
+<div class="view-head"><div><h1>Browse Requirements</h1><p>Open requests that match your categories.</p></div></div>
+<div class="toolbar"><div class="search"><span data-icon="search"></span><input type="search" id="search-input" placeholder="Search products or locations" aria-label="Search products or locations"></div></div><div id="requirements-list" class="cards" data-skeleton></div>
 </section>
-<section class="section" id="quotations-section">
-  <div class="section-heading"><div><h2>My Quotations</h2></div></div>
-  <div id="quotations"></div>
+<section class="view" id="view-quote" data-title="Submit a Quote">
+<div class="view-head"><div><h1>Submit a Quote</h1><p>Saving again for the same request updates your quotation.</p></div></div>
+<div class="grid-main"><div class="panel"><form id="quote-form" class="form-grid">
+<div class="field full"><label for="quote-requirement">Customer requirement *</label><select id="quote-requirement" required></select></div>
+<div class="form-section" data-icon="indian-rupee">Price and quantity</div>
+<div class="field "><label for="unit_price">Unit price (₹) *</label><input id="unit_price" name="unit_price" type="number" min="0.01" step="0.01" required></div>
+<div class="field "><label for="available_qty">Quantity you can supply *</label><input id="available_qty" name="available_qty" type="number" min="1" required></div>
+<div class="form-section" data-icon="truck">Delivery and warranty</div>
+<div class="field "><label for="delivery_days">Delivery time (days) *</label><input id="delivery_days" name="delivery_days" type="number" min="1" required></div>
+<div class="field "><label for="warranty_months">Warranty (months) *</label><input id="warranty_months" name="warranty_months" type="number" min="0" value="0" required></div>
+<div class="field "><label for="warranty_terms">Warranty terms</label><input id="warranty_terms" name="warranty_terms" type="text" maxlength="500"></div>
+<div class="field "><label for="valid_until">Quotation valid until *</label><input id="valid_until" name="valid_until" type="date" required></div>
+<div class="form-section" data-icon="file-text">Offer details</div>
+<div class="field full"><label for="offers">Additional offers</label><input id="offers" name="offers" type="text" maxlength="500"></div>
+<div class="field full"><label for="description">Product description *</label><textarea id="description" name="description" required></textarea></div>
+<div class="full"><button type="submit" class="btn btn-primary">Save quotation</button></div></form></div><div class="item" id="preview"></div></div>
 </section>
-<section class="section" id="orders-section">
-  <div class="section-heading"><div><h2>My Orders</h2></div></div>
-  <div id="orders"></div>
+<section class="view" id="view-quotations" data-title="My Quotations">
+<div class="view-head"><div><h1>My Quotations</h1><p>Every offer you have sent and where it stands.</p></div></div>
+<div id="quotations" class="" data-skeleton></div>
 </section>
-<section class="section" id="notifications-section">
-  <div class="section-heading"><div><h2>Notifications</h2></div></div>
-  <div id="notifications"></div>
+<section class="view" id="view-orders" data-title="Order Management">
+<div class="view-head"><div><h1>Order Management</h1><p>Move each order forward as you fulfil it.</p></div></div>
+<div id="orders" class="" data-skeleton></div>
 </section>
-<section class="section" id="complaints-section">
-  <div class="section-heading"><div><h2>Complaints</h2></div></div>
-  <div class="card"><form id="complaint-form"><div class="form-grid">
-    <div class="form-group"><label for="c-subject">Subject *</label><input id="c-subject" name="subject" maxlength="160" required></div>
-    <div class="form-group"><label for="c-order">Order number (optional)</label><input id="c-order" name="order_id" type="number" min="1"></div>
-    <div class="form-group full"><label for="c-body">Details *</label><textarea id="c-body" name="body" required></textarea></div>
-    <div class="form-group full"><button class="button button-primary" type="submit">Send complaint</button></div>
-  </div></form></div>
-  <div id="complaints"></div>
+<section class="view" id="view-notifications" data-title="Notifications">
+<div class="view-head"><div><h1>Notifications</h1><p>Recent updates on your requests and orders.</p></div></div>
+<div id="notifications" class="" data-skeleton></div>
+</section>
+<section class="view" id="view-complaints" data-title="Complaints">
+<div class="view-head"><div><h1>Complaints</h1><p>Tell the administrator about a problem and follow its progress.</p></div></div>
+<div class="grid-main">
+<div><div id="complaints" class="" data-skeleton></div></div>
+<div class="panel"><h2>Raise a complaint</h2><form id="complaint-form" class="auth-form">
+<div class="field "><label for="subject">Subject *</label><input id="subject" name="subject" type="text" maxlength="160" required></div>
+<div class="field "><label for="order_id">Order number (optional)</label><input id="order_id" name="order_id" type="number" min="1"></div>
+<div class="field full"><label for="body">Details *</label><textarea id="body" name="body" required></textarea></div>
+<button class="btn btn-primary" type="submit">Send complaint</button></form></div></div>
+</section>
+<section class="view" id="view-profile" data-title="Profile">
+<div class="view-head"><div><h1>Profile</h1><p>Your account.</p></div></div>
+<div class="grid-2"><div class="item" id="profile" data-skeleton></div></div>
 </section>
 </main>
 </div>
+<script src="js/icons.js" defer></script>
 <script src="js/api.js" defer></script>
+<script src="js/ui.js" defer></script>
 <script src="js/seller-dashboard.js" defer></script>
 </body>
 </html>
