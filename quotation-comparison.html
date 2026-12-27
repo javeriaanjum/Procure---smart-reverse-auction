@@ -1,6 +1,22 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ProCure | Compare Quotations</title>  <link rel="stylesheet" href="css/quotation-comparison.css">
-</head><body><header><a class="brand" href="index.html">Pro<span>Cure</span></a><nav><a href="customer-dashboard.html">Customer Dashboard</a><a href="seller-dashboard.html">Supplier Portal</a><a href="quotation-comparison.html">Compare Quotations</a></nav></header>
-<main class="wrap"><section class="hero"><span class="pill">SMART DECISION WORKSPACE</span><h1>Compare quotations, confidently.</h1><p>Compare supplier prices, delivery timelines and warranties before choosing an offer.</p></section><section class="summary" id="summary"><h2>Requirement details</h2><div id="reqDetails" class="meta">Loading requirement…</div></section><section class="card"><h2>Supplier quotations</h2><p class="meta">Quotations submitted from the Supplier Portal appear here automatically in this browser.</p><div class="toolbar"><input id="search" placeholder="Search suppliers…"><select id="sort"><option value="recommended">Recommended order</option><option value="price">Lowest price first</option><option value="delivery">Fastest delivery first</option><option value="warranty">Warranty (text order)</option></select></div><div id="quotes" class="cards"></div><div class="notice">Demo limitation: selection is saved in this browser only. Supplier notifications, authentication and persistent shared data require the Java backend and MySQL integration.</div></section></main><footer>ProCure · Compare before you commit · Frontend demonstration</footer>
-  <script src="js/quotation-comparison.js" defer></script>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProCure | Compare Quotations</title>
+<link rel="stylesheet" href="css/customer-dashboard.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-portal="customer">
+<div class="layout">
+<aside class="sidebar"><div class="logo">Pro<span>Cure</span></div><div class="tagline">Smart Procurement Platform</div>
+<nav><a class="nav-item" href="customer-dashboard.html">← Customer Dashboard</a></nav></aside>
+<main class="main">
+<header class="topbar"><div><h1>Compare Quotations</h1><p class="subtitle" id="summary"></p></div><div class="profile" id="who"></div></header>
+<div id="quotes"></div>
+</main>
+</div>
+<script src="js/api.js" defer></script>
+<script src="js/quotation-comparison.js" defer></script>
+</body>
+</html>

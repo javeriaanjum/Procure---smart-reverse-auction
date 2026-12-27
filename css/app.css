@@ -1,0 +1,9 @@
+/* Additions shared by the connected pages. */
+.table-wrap { overflow-x: auto; margin-bottom: 12px; }
+.table-wrap table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+.table-wrap th, .table-wrap td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+.table-wrap th { font-size: 12px; text-transform: uppercase; color: #64748b; }
+.toast { position: fixed; right: 16px; bottom: 16px; max-width: 360px; padding: 12px 18px; border-radius: 8px; background: #14532d; color: #fff; z-index: 10; }
+.toast-error { background: #991b1b; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.best { outline: 2px solid #0f766e; }

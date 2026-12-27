@@ -4,44 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seller Login | ProCure</title>
-
-    
-  <link rel="stylesheet" href="css/seller-login.css">
+    <link rel="stylesheet" href="css/seller-login.css">
+    <link rel="stylesheet" href="css/app.css">
 </head>
-
-<body>
-
+<body data-portal="seller">
     <header>ProCure</header>
-
     <div class="container">
         <h2>Seller Login</h2>
-        <p>Log in to find requirements and submit quotations.</p>
-
-        <form id="sellerLoginForm">
+        <p>Log in to your seller account.</p>
+        <form id="login-form">
             <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-                required
-            >
-
+            <input type="email" id="email" required>
             <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                required
-            >
-
+            <input type="password" id="password" required>
             <button type="submit">Login</button>
         </form>
-
+        <a class="back" href="register.html?role=seller">Create an account</a><br>
         <a class="back" href="index.html">← Back to Home</a>
     </div>
-
-    
-
-  <script src="js/seller-login.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/login.js" defer></script>
 </body>
 </html>

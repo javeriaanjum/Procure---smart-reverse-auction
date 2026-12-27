@@ -1,7 +1,40 @@
-// JavaScript extracted from quotation-comparison.html.
+const requestId = Number(new URLSearchParams(location.search).get("request"));
 
-const REQS='procure_requirements_v1',QUOTES='procure_quotes_v1';const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}};const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const params=new URLSearchParams(location.search);let selectedId=params.get('requirement')||'';let chosenRequirement=null;
-function chooseReq(){const reqs=read(REQS);chosenRequirement=reqs.find(r=>r.id===selectedId)||reqs[0]||null;if(!selectedId&&chosenRequirement)selectedId=chosenRequirement.id;const el=document.querySelector('#reqDetails');if(!chosenRequirement){el.innerHTML='No requirement is available yet. <a style="color:var(--teal);font-weight:700" href="customer-dashboard.html">Create one in the Customer Dashboard →</a>';return}el.innerHTML=`<strong>${esc(chosenRequirement.title)}</strong><br>Category: ${esc(chosenRequirement.category)} · Quantity: ${esc(chosenRequirement.quantity)}<br>Delivery location: ${esc(chosenRequirement.location)} · Budget: ${chosenRequirement.budget?'₹'+Number(chosenRequirement.budget).toLocaleString('en-IN'):'Not specified'}<br>Specifications: ${esc(chosenRequirement.specs||'No extra specifications')}<br><span style="display:inline-block;margin-top:8px"><a style="color:var(--teal);font-weight:700" href="customer-dashboard.html">← Back to requirements</a> &nbsp; <span style="color:#9aa6ad">|</span> &nbsp; <a style="color:var(--teal);font-weight:700" href="seller-dashboard.html">Open Supplier Portal →</a></span>`}
-function render(){chooseReq();const all=read(QUOTES).filter(q=>q.requirementId===selectedId);const query=document.querySelector('#search').value.toLowerCase();let qs=all.filter(q=>q.supplier.toLowerCase().includes(query));const sort=document.querySelector('#sort').value;if(sort==='price')qs.sort((a,b)=>a.price-b.price);if(sort==='delivery')qs.sort((a,b)=>a.delivery-b.delivery);if(sort==='warranty')qs.sort((a,b)=>(a.warranty||'').localeCompare(b.warranty||''));const lowest=all.length?Math.min(...all.map(q=>q.price)):0,fastest=all.length?Math.min(...all.map(q=>q.delivery)):0;const root=document.querySelector('#quotes');if(!chosenRequirement){root.innerHTML='<div class="empty" style="grid-column:1/-1">Create a requirement first to compare quotations.</div>';return}if(!qs.length){root.innerHTML=`<div class="empty" style="grid-column:1/-1">No quotations ${query?'match your search':'have been submitted'} for <strong>${esc(chosenRequirement.title)}</strong> yet.<br><br><a class="btn" href="seller-dashboard.html">Go to Supplier Portal</a><p class="meta">Submit a test quotation there, then return to this page.</p></div>`;return}root.innerHTML=qs.map(q=>{const badges=(q.price===lowest?'<span class="badge">Lowest price</span>':'')+(q.delivery===fastest?'<span class="badge orange">Fastest delivery</span>':'');const stars=q.rating?`★ ${esc(q.rating)} / 5`:'Not rated';const chosen=chosenRequirement.selectedQuoteId===q.id;return `<article class="quote"><div class="photo"><div class="icon" aria-hidden="true">📦</div></div><div class="body"><div class="badges">${badges||'<span class="badge">Supplier offer</span>'}</div><h3>${esc(q.supplier)}</h3><div class="meta">${stars}</div><div class="price">₹${Number(q.price).toLocaleString('en-IN')}</div><div class="meta">Total quoted price</div><div class="metrics"><div class="metric"><strong>${esc(q.delivery)} days</strong><span>Delivery time</span></div><div class="metric"><strong>${esc(q.warranty||'—')}</strong><span>Warranty</span></div></div><div class="details">${esc(q.notes||'No additional offer details provided.')}</div><button class="btn ${chosen?'secondary':''}" onclick="selectSupplier('${q.id}')" ${chosen?'disabled':''}>${chosen?'✓ Selected supplier':'Select supplier'}</button></div></article>`}).join('')}
-function selectSupplier(id){if(!confirm('Select this supplier for the requirement? This demo records your choice in this browser only.'))return;const reqs=read(REQS);const idx=reqs.findIndex(r=>r.id===selectedId);if(idx<0)return;reqs[idx].selectedQuoteId=id;reqs[idx].status='Awarded';write(REQS,reqs);alert('Supplier selected in the demo! The choice is saved locally. A real supplier notification will be added when the backend is connected.');render()}
-document.querySelector('#search').addEventListener('input',render);document.querySelector('#sort').addEventListener('change',render);window.addEventListener('storage',render);render();
+async function load() {
+    const data = await api("/requests/" + requestId + "/comparison");
+    const r = data.request, w = data.weights;
+    $("summary").textContent = r.product_name + " · " + r.quantity + " " + r.unit + " · budget " + money(r.budget) + " · " + r.effective_status;
+    const act = (id, what, message) => run(async () => {
+        await api("/quotations/" + id + "/" + what, {});
+        await load();
+    }, message);
+    const cards = data.ranked.map(q => {
+        const node = card("#" + q.rank + " " + q.company, "Score " + Number(q.total_score).toFixed(2), [
+            ["Total", money(q.total_price)], ["Delivery", q.delivery_days + " days"], ["Warranty", q.warranty_months + " months"],
+            ["Rating", q.avg_rating ? q.avg_rating + " / 5" : "No reviews"],
+            ["Price score (" + w.price + "%)", q.scores.price], ["Delivery score (" + w.delivery + "%)", q.scores.delivery],
+            ["Warranty score (" + w.warranty + "%)", q.scores.warranty], ["Rating score (" + w.rating + "%)", q.scores.rating]
+        ], [q.reasons.join(" · "), q.description, q.offers].filter(Boolean).join(" — "), [
+            r.status === "open" && q.status === "submitted" ? button("Select this supplier", () =>
+                confirm("Create an order with " + q.company + "?") && act(q.id, "accept", "Order created."), "button-primary") : null,
+            r.status === "open" && q.status === "submitted" ? button("Reject", () =>
+                confirm("Reject this quotation?") && act(q.id, "reject", "Quotation rejected.")) : null,
+            q.status === "accepted" ? h("strong", {}, "Selected") : null
+        ]);
+        if (q.rank === 1) node.classList.add("best");
+        return node;
+    });
+    const best = data.ranked.find(q => q.id === data.best_within_budget_id);
+    $("quotes").replaceChildren(
+        h("p", {}, !data.ranked.length ? "No quotations can be ranked yet."
+            : data.ranked[0] === best ? "The highest score is within budget."
+            : best ? "The highest score is over budget. Best within budget: " + best.company + "."
+            : "Every ranked quotation is over budget."),
+        h("div", { class: "requirements" }, cards),
+        data.excluded.length ? table(["Not ranked", "Total", "Reason"], data.excluded.map(q => [q.company, money(q.total_price), q.reason]), "") : "");
+}
+
+run(async () => {
+    await start();
+    await load();
+});

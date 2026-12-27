@@ -3,227 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>ProCure | Customer Dashboard</title>
-
-
-  <link rel="stylesheet" href="css/customer-dashboard.css">
+<link rel="stylesheet" href="css/customer-dashboard.css">
+<link rel="stylesheet" href="css/app.css">
 </head>
-
-<body>
-
+<body data-portal="customer">
 <div class="layout">
-
-    <aside class="sidebar">
-        <div class="logo">Pro<span>Cure</span></div>
-        <div class="tagline">Smart Procurement Platform</div>
-
-        <nav>
-            <button class="nav-item active" data-target="overview">▦ &nbsp; Dashboard</button>
-            <button class="nav-item" data-target="create-section">＋ &nbsp; New Requirement</button>
-            <button class="nav-item" data-target="requirements-section">▤ &nbsp; My Requirements</button>
-        </nav>
-
-        <div class="sidebar-note">
-            <strong>Procurement tip</strong><br>
-            Describe your product specifications clearly so suppliers can submit suitable quotations.
-        </div>
-    </aside>
-
-    <main class="main">
-
-        <header class="topbar" id="overview">
-            <div>
-                <h1>Customer Dashboard</h1>
-                <p class="subtitle">
-                    Create purchase requirements and organize your procurement requests.
-                </p>
-            </div>
-
-            <div class="profile">
-                <strong>Demo Customer</strong>
-                Customer Account
-                <br>
-                <span class="badge">● Demo Mode</span>
-            </div>
-        </header>
-
-        <section class="stats">
-            <div class="stat-card">
-                <div class="stat-label">Total Requirements</div>
-                <div class="stat-number" id="stat-total">0</div>
-                <div class="stat-caption">Purchase requests created in this session</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-label">Open Requirements</div>
-                <div class="stat-number" id="stat-open">0</div>
-                <div class="stat-caption">Requests accepting supplier quotations</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="stat-label">Categories Used</div>
-                <div class="stat-number" id="stat-categories">0</div>
-                <div class="stat-caption">Different product categories</div>
-            </div>
-        </section>
-
-        <!-- Create Requirement -->
-        <section class="section" id="create-section">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Create a Purchase Requirement</h2>
-                    <p>Tell suppliers exactly what your business needs.</p>
-                </div>
-            </div>
-
-            <div class="card">
-                <form id="requirement-form">
-
-                    <div class="form-grid">
-
-                        <div class="form-group">
-                            <label for="product-name">Product Name *</label>
-                            <input
-                                id="product-name"
-                                type="text"
-                                placeholder="e.g. Office Chairs"
-                                maxlength="100"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="category">Product Category *</label>
-                            <select id="category" required>
-                                <option value="">Select a category</option>
-                                <option>Electronics</option>
-                                <option>Furniture</option>
-                                <option>Office Supplies</option>
-                                <option>Industrial Equipment</option>
-                                <option>Tools & Hardware</option>
-                                <option>Raw Materials</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="quantity">Quantity Required *</label>
-                            <input
-                                id="quantity"
-                                type="number"
-                                min="1"
-                                step="1"
-                                placeholder="e.g. 50"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="budget">Estimated Total Budget (₹)</label>
-                            <input
-                                id="budget"
-                                type="number"
-                                min="1"
-                                step="0.01"
-                                placeholder="e.g. 75000"
-                            >
-                            <span class="help-text">
-                                Optional. Enter your estimated total budget, not the unit price.
-                            </span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="deadline">Required Delivery Date *</label>
-                            <input id="deadline" type="date" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="location">Delivery Location *</label>
-                            <input
-                                id="location"
-                                type="text"
-                                placeholder="e.g. Bengaluru"
-                                maxlength="150"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group full">
-                            <label for="specifications">Product Specifications *</label>
-                            <textarea
-                                id="specifications"
-                                maxlength="1500"
-                                placeholder="Mention size, brand preference, material, quality, technical specifications or other requirements."
-                                required
-                            ></textarea>
-                        </div>
-
-                        <div class="form-group full">
-                            <button class="button button-primary" type="submit">
-                                Create Requirement
-                            </button>
-
-                            <p class="help-text">
-                                Demo only: this form adds a requirement to the page. It does not yet send the request to suppliers or save it in MySQL.
-                            </p>
-                        </div>
-
-                    </div>
-                </form>
-            </div>
-        </section>
-
-        <!-- My Requirements -->
-        <section class="section" id="requirements-section">
-
-            <div class="section-heading">
-                <div>
-                    <h2>My Requirements</h2>
-                    <p>View and manage the purchase requests you create.</p>
-                </div>
-            </div>
-
-            <div class="toolbar">
-                <div class="search">
-                    <input
-                        type="search"
-                        id="search-input"
-                        placeholder="Search by product or location..."
-                    >
-                </div>
-
-                <select id="filter-category" aria-label="Filter by category">
-                    <option value="all">All categories</option>
-                    <option>Electronics</option>
-                    <option>Furniture</option>
-                    <option>Office Supplies</option>
-                    <option>Industrial Equipment</option>
-                    <option>Tools & Hardware</option>
-                    <option>Raw Materials</option>
-                    <option>Other</option>
-                </select>
-            </div>
-
-            <div class="requirements" id="requirements-list">
-                <div class="empty-state">
-                    <strong>No requirements created yet.</strong><br>
-                    Use the form above to create your first purchase requirement.
-                </div>
-            </div>
-        </section>
-
-        <footer style="text-align:center;color:#718087;font-size:12px;padding:20px 0;">
-            ProCure © 2026 · Smart Procurement. Better Deals.<br>
-            Frontend prototype — backend and database integration pending.
-        </footer>
-
-    </main>
+<aside class="sidebar">
+  <div class="logo">Pro<span>Cure</span></div>
+  <div class="tagline">Smart Procurement Platform</div>
+  <nav>
+    <button class="nav-item" data-target="overview">Dashboard</button>
+    <button class="nav-item" data-target="create-section">New Requirement</button>
+    <button class="nav-item" data-target="requirements-section">My Requirements</button>
+    <button class="nav-item" data-target="orders-section">My Orders</button>
+    <button class="nav-item" data-target="notifications-section">Notifications</button>
+    <button class="nav-item" data-target="complaints-section">Complaints</button>
+  </nav>
+</aside>
+<main class="main">
+<header class="topbar" id="overview">
+  <div><h1>Customer Dashboard</h1><p class="subtitle">Create requirements, compare quotations and track orders.</p></div>
+  <div class="profile" id="who"></div>
+</header>
+<section class="stats" id="stats"></section>
+<section class="section" id="create-section">
+  <div class="section-heading"><div><h2 id="form-title">Create a Purchase Requirement</h2></div></div>
+  <div class="card"><form id="requirement-form"><div class="form-grid">
+<div class="form-group "><label for="product_name">Product Name *</label><input id="product_name" name="product_name" type="text" maxlength="160" required></div>
+<div class="form-group"><label for="category_id">Category *</label><select id="category_id" name="category_id" required></select></div>
+<div class="form-group "><label for="quantity">Quantity *</label><input id="quantity" name="quantity" type="number" min="1" step="1" required></div>
+<div class="form-group "><label for="unit">Unit *</label><input id="unit" name="unit" type="text" value="pieces" maxlength="30" required></div>
+<div class="form-group "><label for="budget">Total Budget (₹) *</label><input id="budget" name="budget" type="number" min="1" step="0.01" required></div>
+<div class="form-group "><label for="delivery_location">Delivery Location *</label><input id="delivery_location" name="delivery_location" type="text" maxlength="200" required></div>
+<div class="form-group "><label for="deadline_at">Quotations close on *</label><input id="deadline_at" name="deadline_at" type="datetime-local" required></div>
+<div class="form-group "><label for="expected_date">Required Delivery Date *</label><input id="expected_date" name="expected_date" type="date" required></div>
+<div class="form-group full"><label for="description">Product Specifications *</label><textarea id="description" name="description" maxlength="4000" required></textarea></div>
+<div class="form-group full"><div class="row-actions"><button class="button button-primary" type="submit">Save Requirement</button><button class="button button-light" type="reset">Clear</button></div></div>
+  </div></form></div>
+</section>
+<section class="section" id="requirements-section">
+  <div class="section-heading"><div><h2>My Requirements</h2></div></div>
+  <div class="toolbar"><div class="search"><input type="search" id="search-input" placeholder="Search by product or location..."></div></div>
+  <div class="requirements" id="requirements-list"></div>
+</section>
+<section class="section" id="orders-section">
+  <div class="section-heading"><div><h2>My Orders</h2></div></div>
+  <div id="orders"></div>
+</section>
+<section class="section" id="notifications-section">
+  <div class="section-heading"><div><h2>Notifications</h2></div></div>
+  <div id="notifications"></div>
+</section>
+<section class="section" id="complaints-section">
+  <div class="section-heading"><div><h2>Complaints</h2></div></div>
+  <div class="card"><form id="complaint-form"><div class="form-grid">
+    <div class="form-group"><label for="c-subject">Subject *</label><input id="c-subject" name="subject" maxlength="160" required></div>
+    <div class="form-group"><label for="c-order">Order number (optional)</label><input id="c-order" name="order_id" type="number" min="1"></div>
+    <div class="form-group full"><label for="c-body">Details *</label><textarea id="c-body" name="body" required></textarea></div>
+    <div class="form-group full"><button class="button button-primary" type="submit">Send complaint</button></div>
+  </div></form></div>
+  <div id="complaints"></div>
+</section>
+</main>
 </div>
-
-
-
-  <script src="js/customer-dashboard.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/customer-dashboard.js" defer></script>
 </body>
 </html>
