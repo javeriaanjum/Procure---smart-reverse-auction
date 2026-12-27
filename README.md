@@ -1,46 +1,48 @@
-PROCURE – SMART REVERSE AUCTION FRONTEND
-==========================================
+# ProCure - Smart Reverse Auction System
 
-Project contents
-----------------
-HTML pages:
-- index.html
-- customer-login.html
-- seller-login.html
-- customer-dashboard.html
-- seller-dashboard.html
-- quotation-comparison.html
-- quotation-comparision.html (older/alternate spelling retained from the original folder)
+Java 21, Spring Boot, Spring JDBC, MySQL 8.4, HTML/CSS/JavaScript.
+Sellers quote independently; the customer compares weighted scores and selects a supplier. Sellers never see other offers.
 
-CSS:
-- css/ contains the page-specific stylesheets extracted from the original HTML files.
-  The stylesheets are kept page-specific to avoid changing the existing layouts.
+## Run on Windows
+1. Install **JDK 21** (Temurin) and **MySQL 8.4 Server**. Keep MySQL running and note the root password.
+2. On GitHub open **Actions**, pick the latest successful "Build and test" run, download **procure-app** and unzip it.
+3. Copy `.env.example` to `.env` and put your MySQL root password after `DB_PASSWORD=`.
+4. Double-click `run.bat`, then open http://localhost:8080
 
-JavaScript:
-- js/ contains the JavaScript extracted from the original HTML files.
-  index.html did not contain an inline JavaScript block, so it does not have a matching JS file.
+The first start creates the `procure` database, tables and demo data.
 
-How to run
-----------
-1. Extract the ZIP.
-2. Open the extracted ProCure folder in VS Code.
-3. Install/use the Live Server extension if available.
-4. Right-click index.html and choose "Open with Live Server".
-5. Navigate through the customer and seller login/dashboard pages.
+### Build it yourself instead
+Install Maven 3.9, then in the project folder:
 
-Important project status
-------------------------
-- This is a frontend prototype, not a connected production application.
-- The original pages include demo interactions and browser localStorage usage.
-- Java, Spring Boot, database files, and backend APIs are not included in this frontend ZIP.
-- The CSS and JavaScript have been separated into external files; the original HTML page content and designs have been retained.
-- Keep the whole folder structure intact. Do not move HTML files away from the css/ and js/ folders.
-- Use the same Live Server origin/browser when testing localStorage-based demo data.
+    mvn -DskipTests package
+    run.bat
 
-Quotation comparison files
---------------------------
-Both original files have been retained:
-- quotation-comparison.html
-- quotation-comparision.html
+`mvn verify` also runs the tests. They change data, so point them at a spare database:
+set `DB_URL` to a JDBC URL for an empty database first (see `application.properties`).
 
-They are not identical. Use quotation-comparison.html as the main linked comparison page because the original navigation in that file points to itself. Keep the misspelled "comparision" file until the team confirms it is no longer needed.
+### If you already ran `database\setup_database.bat`
+The app keeps that database and only adds the extra categories. This path is not covered by the automated build.
+
+## Demo accounts (password: Procure@123)
+| Portal | Email |
+|---|---|
+| Admin | admin@procure.test |
+| Customer | customer@procure.test, customer2@procure.test |
+| Seller | seller.a@procure.test to seller.d@procure.test |
+
+Request #1 (office chairs) shows the comparison: scores 90.95, 78.24 and 77.32.
+Change these passwords before using the app for anything but a demonstration.
+
+## Layout
+    database/        V1 schema (17 tables), V2 views (4), V3 seed, V4 categories
+    src/main/java/   REST API under /api/v1
+    *.html css/ js/  web pages (packaged into the jar; open them through the server, not Live Server)
+    src/test/ tests/ API flow test and browser sign-in check
+
+## Test status
+GitHub Actions on Ubuntu with MySQL 8.4: the API flow test and a browser check (sign-in and dashboard load for all three roles,
+plus the comparison page) pass. Windows, `run.bat` and most page buttons have not been tested by hand.
+
+## Not included yet
+AI assistant, Kannada and Hindi, PDF reports, file and image uploads, charts, pagination,
+profile editing and password change.
