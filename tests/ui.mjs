@@ -164,6 +164,7 @@ try {
     for (const status of ["accepted", "processing", "shipped", "delivered"])
         await toast(seller, "Order updated", () => press(card(seller, "#orders", "Whiteboard set"), "Mark " + status));
     await press(card(seller, "#orders", "Whiteboard set"), "History");
+    await seller.locator(".modal .feed-item").nth(4).waitFor();
     assert.strictEqual(await seller.locator(".modal .feed-item").count(), 5);
     await confirm(seller, "Close");
     await shot(seller, "seller-orders");
